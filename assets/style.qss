@@ -1,0 +1,85 @@
+/* ===========================
+   Main Window
+=========================== */
+
+QMainWindow{
+    background-color:#1E1E2E;
+}
+
+/* ===========================
+   Sidebar
+=========================== */
+
+#sidebar{
+    background-color:#181825;
+}
+
+/* ===========================
+   Labels
+=========================== */
+
+QLabel{
+    color:#CDD6F4;
+    font-family:Segoe UI;
+}
+
+#pageTitle{
+    font-size:30px;
+    font-weight:700;
+}
+
+/* ===========================
+   Info Card
+=========================== */
+
+#infoCard{
+    background-color:#313244;
+    border-radius:15px;
+    padding:10px;
+}
+
+#cardTitle{
+    color:#BAC2DE;
+    font-size:14px;
+}
+
+#cardValue{
+    color:#89B4FA;
+    font-size:30px;
+    font-weight:bold;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+QPushButton{
+
+    background:#313244;
+
+    border:none;
+
+    border-radius:10px;
+
+    color:#CDD6F4;
+
+    padding:12px;
+
+    text-align:left;
+
+    font-size:14px;
+}
+
+QPushButton:hover{
+
+    background:#45475A;
+
+}
+
+QPushButton:pressed{
+
+    background:#89B4FA;
+
+    color:black;
+
+}
