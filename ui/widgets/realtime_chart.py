@@ -40,19 +40,19 @@ class RealtimeChart(QWidget):
         self.upload_curve = self.graph.plot(
             pen=pg.mkPen("#A6E3A1", width=3), name="Upload"
         )
-    
+
         self.download_data = []
         self.upload_data = []
 
-        def update_chart(self, download_speed, upload_speed):
-            self.download_data.append(download_speed)
-            self.upload_data.append(upload_speed)
+    def update_chart(self, download_speed, upload_speed):
+        self.download_data.append(download_speed)
+        self.upload_data.append(upload_speed)
 
-            if len(self.download_data) > 60:
-                self.download_data.pop(0)
+        if len(self.download_data) > 60:
+            self.download_data.pop(0)
 
-            if len(self.upload_data) > 60:
-                self.upload_data.pop(0)
-                
-            self.download_curve.setData(self.download_data)
-            self.upload_curve.setData(self.upload_data)
+        if len(self.upload_data) > 60:
+            self.upload_data.pop(0)
+
+        self.download_curve.setData(self.download_data)
+        self.upload_curve.setData(self.upload_data)

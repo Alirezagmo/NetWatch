@@ -2,11 +2,13 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QWidget,
     QHBoxLayout,
-    QStackedWidget
+    QStackedWidget,
 )
 
 from ui.sidebar import Sidebar
+
 from ui.pages.dashboard import DashboardPage
+from ui.pages.history import HistoryPage
 
 
 class MainWindow(QMainWindow):
@@ -14,24 +16,118 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
+        # =========================
+        # Window
+        # =========================
+
         self.setWindowTitle("NetWatch")
 
-        self.resize(1450,850)
+        self.resize(1400, 850)
 
-        central = QWidget()
+        # =========================
+        # Central Widget
+        # =========================
 
-        self.setCentralWidget(central)
+        centralWidget = QWidget()
 
-        layout = QHBoxLayout(central)
+        self.setCentralWidget(
+            centralWidget
+        )
+
+        # =========================
+        # Main Layout
+        # =========================
+
+        mainLayout = QHBoxLayout(
+            centralWidget
+        )
+
+        mainLayout.setContentsMargins(
+            0, 0, 0, 0
+        )
+
+        mainLayout.setSpacing(0)
+
+        # =========================
+        # Sidebar
+        # =========================
 
         self.sidebar = Sidebar()
 
-        layout.addWidget(self.sidebar)
+        mainLayout.addWidget(
+            self.sidebar
+        )
+
+        # =========================
+        # Pages
+        # =========================
 
         self.pages = QStackedWidget()
 
-        layout.addWidget(self.pages,1)
+        mainLayout.addWidget(
+            self.pages,
+            1
+        )
+
+        # =========================
+        # Dashboard
+        # =========================
 
         self.dashboard = DashboardPage()
 
-        self.pages.addWidget(self.dashboard)
+        self.pages.addWidget(
+            self.dashboard
+        )
+
+        # =========================
+        # History
+        # =========================
+
+        self.history = HistoryPage()
+
+        self.pages.addWidget(
+            self.history
+        )
+
+        # =========================
+        # Sidebar Connections
+        # =========================
+
+        self.sidebar.dashboardButton.clicked.connect(
+            self.show_dashboard
+        )
+
+        self.sidebar.historyButton.clicked.connect(
+            self.show_history
+        )
+
+        # =========================
+        # Default Page
+        # =========================
+
+        self.pages.setCurrentWidget(
+            self.dashboard
+        )
+
+    # =====================================
+    # Dashboard
+    # =====================================
+
+    def show_dashboard(self):
+
+        self.pages.setCurrentWidget(
+            self.dashboard
+        )
+
+    # =====================================
+    # History
+    # =====================================
+
+    def show_history(self):
+
+        # Refresh database records
+        self.history.load_data()
+
+        self.pages.setCurrentWidget(
+            self.history
+        )

@@ -3,7 +3,7 @@ from monitor.network_monitor import NetworkMonitor
 from database.repository import TrafficRepository
 
 class TrafficCollector:
-    def __int__(self):
+    def __init__(self):
         self.monitor = NetworkMonitor()
         self.repository = TrafficRepository()
         
@@ -18,6 +18,6 @@ class TrafficCollector:
             "total_download": data["total_download"],
             "total_upload": data["total_upload"]
         }
-        self.repository.add(traffic_data)
+        record = self.repository.add(traffic_data)
         
-        return data
+        return record
