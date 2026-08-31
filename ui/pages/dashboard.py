@@ -1,9 +1,4 @@
-from PySide6.QtWidgets import (
-    QWidget,
-    QLabel,
-    QVBoxLayout,
-    QHBoxLayout
-)
+from PySide6.QtWidgets import QWidget, QLabel, QVBoxLayout, QHBoxLayout
 
 from PySide6.QtCore import QTimer
 
@@ -34,28 +29,13 @@ class DashboardPage(QWidget):
 
         cardsLayout = QHBoxLayout()
 
-        self.downloadCard = InfoCard(
-            "Download Speed",
-            "0 B/s"
-        )
+        self.downloadCard = InfoCard("Download Speed", "0 B/s")
 
-        self.uploadCard = InfoCard(
-            "Upload Speed",
-            "0 B/s",
-            "#A6E3A1"
-        )
+        self.uploadCard = InfoCard("Upload Speed", "0 B/s", "#A6E3A1")
 
-        self.todayCard = InfoCard(
-            "Today's Usage",
-            "0 B",
-            "#F9E2AF"
-        )
+        self.todayCard = InfoCard("Today's Usage", "0 B", "#F9E2AF")
 
-        self.totalCard = InfoCard(
-            "Total Usage",
-            "0 B",
-            "#F38BA8"
-        )
+        self.totalCard = InfoCard("Total Usage", "0 B", "#F38BA8")
 
         cardsLayout.addWidget(self.downloadCard)
         cardsLayout.addWidget(self.uploadCard)
@@ -86,30 +66,18 @@ class DashboardPage(QWidget):
 
         # بروزرسانی کارت ها
 
-        self.downloadCard.setValue(
-            format_speed(data["download"])
-        )
+        self.downloadCard.setValue(format_speed(data["download"]))
 
-        self.uploadCard.setValue(
-            format_speed(data["upload"])
-        )
+        self.uploadCard.setValue(format_speed(data["upload"]))
 
-        self.todayCard.setValue(
-            format_speed(data["total_download"])
-        )
+        self.todayCard.setValue(format_speed(data["total_download"]))
 
-        total = (
-            data["total_download"] +
-            data["total_upload"]
-        )
+        total = data["total_download"] + data["total_upload"]
 
-        self.totalCard.setValue(
-            format_speed(total)
-        )
+        self.totalCard.setValue(format_speed(total))
 
         # بروزرسانی نمودار
 
         self.chart.update_chart(
-            data["download"] / (1024 * 1024),
-            data["upload"] / (1024 * 1024)
+            data["download"] / (1024 * 1024), data["upload"] / (1024 * 1024)
         )

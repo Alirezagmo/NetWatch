@@ -1,0 +1,23 @@
+from datetime import datetime
+from monitor.network_monitor import NetworkMonitor
+from database.repository import TrafficRepository
+
+class TrafficCollector:
+    def __int__(self):
+        self.monitor = NetworkMonitor()
+        self.repository = TrafficRepository()
+        
+    def collect(self):
+        data = self.monitor.get_speed()
+        
+        traffic_data = {
+            "timestamp": datetime.now(),
+            "interface": data.get("interface", "Unknown"),
+            "download_speed": data["download"],
+            "upload_speed": data["upload"],
+            "total_download": data["total_download"],
+            "total_upload": data["total_upload"]
+        }
+        self.repository.add(traffic_data)
+        
+        return data
