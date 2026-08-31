@@ -9,6 +9,7 @@ from ui.sidebar import Sidebar
 
 from ui.pages.dashboard import DashboardPage
 from ui.pages.history import HistoryPage
+from ui.pages.statistics import StatisticsPage
 
 
 class MainWindow(QMainWindow):
@@ -30,21 +31,15 @@ class MainWindow(QMainWindow):
 
         centralWidget = QWidget()
 
-        self.setCentralWidget(
-            centralWidget
-        )
+        self.setCentralWidget(centralWidget)
 
         # =========================
         # Main Layout
         # =========================
 
-        mainLayout = QHBoxLayout(
-            centralWidget
-        )
+        mainLayout = QHBoxLayout(centralWidget)
 
-        mainLayout.setContentsMargins(
-            0, 0, 0, 0
-        )
+        mainLayout.setContentsMargins(0, 0, 0, 0)
 
         mainLayout.setSpacing(0)
 
@@ -54,9 +49,7 @@ class MainWindow(QMainWindow):
 
         self.sidebar = Sidebar()
 
-        mainLayout.addWidget(
-            self.sidebar
-        )
+        mainLayout.addWidget(self.sidebar)
 
         # =========================
         # Pages
@@ -64,10 +57,7 @@ class MainWindow(QMainWindow):
 
         self.pages = QStackedWidget()
 
-        mainLayout.addWidget(
-            self.pages,
-            1
-        )
+        mainLayout.addWidget(self.pages, 1)
 
         # =========================
         # Dashboard
@@ -75,9 +65,7 @@ class MainWindow(QMainWindow):
 
         self.dashboard = DashboardPage()
 
-        self.pages.addWidget(
-            self.dashboard
-        )
+        self.pages.addWidget(self.dashboard)
 
         # =========================
         # History
@@ -85,29 +73,30 @@ class MainWindow(QMainWindow):
 
         self.history = HistoryPage()
 
-        self.pages.addWidget(
-            self.history
-        )
+        self.pages.addWidget(self.history)
 
+        # =====================================
+        # Statistics
+        # =====================================
+
+        self.statistics = StatisticsPage()
+        
+        self.pages.addWidget(self.statistics)
         # =========================
         # Sidebar Connections
         # =========================
 
-        self.sidebar.dashboardButton.clicked.connect(
-            self.show_dashboard
-        )
+        self.sidebar.dashboardButton.clicked.connect(self.show_dashboard)
 
-        self.sidebar.historyButton.clicked.connect(
-            self.show_history
-        )
+        self.sidebar.historyButton.clicked.connect(self.show_history)
+        
+        self.sidebar.statisticsButton.clicked.connect(self.show_statistics)
 
         # =========================
         # Default Page
         # =========================
 
-        self.pages.setCurrentWidget(
-            self.dashboard
-        )
+        self.pages.setCurrentWidget(self.dashboard)
 
     # =====================================
     # Dashboard
@@ -115,9 +104,7 @@ class MainWindow(QMainWindow):
 
     def show_dashboard(self):
 
-        self.pages.setCurrentWidget(
-            self.dashboard
-        )
+        self.pages.setCurrentWidget(self.dashboard)
 
     # =====================================
     # History
@@ -128,6 +115,13 @@ class MainWindow(QMainWindow):
         # Refresh database records
         self.history.load_data()
 
-        self.pages.setCurrentWidget(
-            self.history
-        )
+        self.pages.setCurrentWidget(self.history)
+
+    # =====================================
+    # Statistics
+    # =====================================
+
+    def show_statistics(self):
+        self.statistics.load_statistics()
+        
+        self.pages.setCurrentWidget(self.statistics)

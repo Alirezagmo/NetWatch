@@ -24,9 +24,25 @@ class NetworkMonitor:
         if elapsed <= 0:
             elapsed = 1
 
-        download_speed = (counters.bytes_recv - self.last_recv) / elapsed
+        # -------------------------
+        # Bytes transferred
+        # -------------------------
 
-        upload_speed = (counters.bytes_sent - self.last_sent) / elapsed
+        download_bytes = counters.bytes_recv - self.last_recv
+
+        upload_bytes = counters.bytes_sent - self.last_sent
+
+        # -------------------------
+        # Speed
+        # -------------------------
+
+        download_speed = download_bytes / elapsed
+
+        upload_speed = upload_bytes / elapsed
+
+        # -------------------------
+        # Update counters
+        # -------------------------
 
         self.last_recv = counters.bytes_recv
         self.last_sent = counters.bytes_sent
@@ -37,6 +53,8 @@ class NetworkMonitor:
             "interface": "All Interfaces",
             "download": download_speed,
             "upload": upload_speed,
+            "download_bytes": download_bytes,
+            "upload_bytes": upload_bytes,
             "total_download": counters.bytes_recv,
             "total_upload": counters.bytes_sent,
         }

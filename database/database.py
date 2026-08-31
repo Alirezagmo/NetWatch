@@ -9,7 +9,7 @@ engine = create_engine(
     future=True
 )
 
-session_local = sessionmaker(
+Sessionlocal = sessionmaker(
     bind=engine,
     autoflush=False,
     autocommit=False
